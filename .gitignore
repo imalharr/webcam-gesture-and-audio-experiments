@@ -1,0 +1,18 @@
+# Excluded local files and experiments
+PNG extractor/
+pyt.py
+
+# Virtual environments
+venv/
+.venv/
+
+# Python caches & bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environment & OS metadata
+.env
+.env.*
+.DS_Store
+Thumbs.db

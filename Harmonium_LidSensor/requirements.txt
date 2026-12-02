@@ -1,0 +1,5 @@
+numpy
+sounddevice
+keyboard
+opencv-python
+eel

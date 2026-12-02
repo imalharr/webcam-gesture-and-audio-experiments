@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Harmonium Lid Sensor</title>
+    <script type="text/javascript" src="/eel.js"></script>
+    <style>
+        body { background: #1a120b; color: #e6ccb2; font-family: 'Segoe UI', sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; margin: 0; overflow: hidden;}
+        .air-container { width: 600px; height: 8px; background: #000; border-radius: 4px; margin-bottom: 30px; border: 1px solid #3d2b1f; }
+        #air-bar { width: 0%; height: 100%; background: #d4af37; box-shadow: 0 0 10px #d4af37; transition: 0.1s; }
+        
+        .dashboard { display: flex; gap: 40px; margin-bottom: 40px; background: rgba(0,0,0,0.3); padding: 15px 40px; border-radius: 30px; }
+        .slider-box { text-align: center; }
+        label { display: block; font-size: 10px; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 10px; color: #7f5539; }
+        input[type=range] { accent-color: #d4af37; width: 120px; }
+
+        .harmonium-body { background: #3d2b1f; padding: 50px 30px; border-radius: 10px; border: 8px solid #281c14; box-shadow: 0 30px 60px rgba(0,0,0,0.5); position: relative;}
+        .keyboard { display: flex; position: relative; background: #000; padding: 5px; border-radius: 3px; }
+        
+        /* White Keys */
+        .key { width: 45px; height: 180px; background: #fff; border: 1px solid #ccc; border-radius: 0 0 5px 5px; position: relative; z-index: 1; transition: 0.1s; box-shadow: 0 4px 0 #999; }
+        /* Black Keys */
+        .black-key { width: 30px; height: 110px; background: #222; position: absolute; z-index: 2; border-radius: 0 0 3px 3px; box-shadow: 0 3px 0 #000; }
+        
+        /* Positions for black keys */
+        #key-w { left: 35px; }
+        #key-e { left: 85px; }
+        #key-t { left: 185px; }
+        #key-y { left: 235px; }
+        #key-u { left: 285px; }
+
+        .active { background: #d4af37 !important; transform: translateY(3px); box-shadow: none !important; }
+        .active.black-key { background: #b8922a !important; }
+    </style>
+</head>
+<body>
+
+    <div class="air-container"><div id="air-bar"></div></div>
+
+    <div class="dashboard">
+        <div class="slider-box"><label>Volume</label><input type="range" id="vol" min="0" max="2" step="0.1" value="0.8" oninput="update()"></div>
+        <div class="slider-box"><label>Reverb</label><input type="range" id="rev" min="0" max="0.9" step="0.05" value="0.3" oninput="update()"></div>
+        <div class="slider-box"><label>Sensitivity</label><input type="range" id="sens" min="0.1" max="5.0" step="0.05" value="0.65" oninput="update()"></div>
+    </div>
+
+    <div class="harmonium-body">
+        <div class="keyboard">
+            <div class="key" id="key-a"></div>
+            <div class="black-key" id="key-w"></div>
+            <div class="key" id="key-s"></div>
+            <div class="black-key" id="key-e"></div>
+            <div class="key" id="key-d"></div>
+            <div class="key" id="key-f"></div>
+            <div class="black-key" id="key-t"></div>
+            <div class="key" id="key-g"></div>
+            <div class="black-key" id="key-y"></div>
+            <div class="key" id="key-h"></div>
+            <div class="black-key" id="key-u"></div>
+            <div class="key" id="key-j"></div>
+            <div class="key" id="key-k"></div>
+        </div>
+    </div>
+
+    <script>
+        function update() {
+            eel.update_params(document.getElementById('vol').value, document.getElementById('rev').value, document.getElementById('sens').value);
+        }
+
+        eel.expose(update_air);
+        function update_air(val) {
+            document.getElementById('air-bar').style.width = (val * 100) + "%";
+        }
+
+        const keysMap = ['a','s','d','f','g','h','j','k','w','e','t','y','u'];
+        document.addEventListener('keydown', (e) => {
+            const k = e.key.toLowerCase();
+            if(keysMap.includes(k)) document.getElementById('key-' + k).classList.add('active');
+        });
+        document.addEventListener('keyup', (e) => {
+            const k = e.key.toLowerCase();
+            if(keysMap.includes(k)) document.getElementById('key-' + k).classList.remove('active');
+        });
+    </script>
+</body>
+</html>
